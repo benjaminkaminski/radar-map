@@ -1304,7 +1304,7 @@ body.show .leaflet-control-zoom { display: none; }
         }).join("") + '</table><p class="safety">✓ = confirmed: seen on two or more drives.</p></div>' +
         '<div><h2>How it works</h2><ol><li><b>Detect:</b> the R7 picks up K and Ka band radar.</li><li><b>Read:</b> a Pi HQ Camera reads the R7 screen (band, exact frequency, strength, direction).</li>' +
         '<li><b>Locate:</b> a USB GPS adds place and time.</li><li><b>Filter:</b> Python drops false alerts (Q-Ride, store doors, repeat spots).</li><li><b>Share:</b> the Pi uploads new alerts to the live map by itself.</li></ol>' +
-        '<p class="safety"><b>Why:</b> knowing where radar is used is a reminder to watch your speed there. Speed is never published, and alerts near home are left out.</p></div></div>' +
+        '<p class="safety"><b>Why:</b> knowing where radar is used is a reminder to watch your speed there. </p></div></div>' +
       '<div class="charts2"><div><h2>Alerts by time of day</h2>' + c1 + '</div><div><h2>Where the radar came from</h2>' + c2 + '</div></div>' +
       '<div class="foot2">Live map: ' + esc(link) + (updatedTxt ? " · Data as of " + esc(updatedTxt) : "") + ' · Map © OpenStreetMap contributors' + (crashes ? "" : "") + '</div>';
     setTimeout(function () {
