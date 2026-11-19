@@ -286,8 +286,10 @@ select { border: 1px solid var(--line); background: var(--panel-2); border-radiu
   .sheet { box-shadow: none; width: auto; margin: 0; padding: 0; font-size: 10pt; }
   .sheet .nums { grid-template-columns: repeat(6, 1fr) !important; margin: 8px 0; }
   .sheet .cols, .sheet .charts2 { grid-template-columns: 1fr 1fr !important; }
-  .sheet .charts2 svg { max-height: 2in; }
-  #rmap { height: 2.7in; }
+  .sheet .charts2 svg { max-height: 1.7in; }
+  #rmap { height: 2.4in; }
+  .sheet { zoom: 0.92; }
+  .sheet .cols, .sheet .charts2, #rmap { break-inside: avoid; }
   .sheet, .sheet * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 
@@ -466,6 +468,17 @@ body.show .leaflet-control-zoom { display: none; }
         <div class="step"><span class="ic">3 · Locate</span><b>GPS</b><p>A USB GPS adds the exact position and time to every alert.</p></div>
         <div class="step"><span class="ic">4 · Filter</span><b>Raspberry Pi 5</b><p>Python code drops false alerts: Q-Ride (the R7's own false-alert mode), store doors and repeat spots.</p></div>
         <div class="step"><span class="ic">5 · Share</span><b>This map</b><p>Whenever the Pi has Wi-Fi it uploads new alerts here by itself, every 5 minutes.</p></div>
+      </div>
+
+      <div class="panel" style="margin-bottom:16px">
+        <h3>How radar measures distance and speed</h3>
+        <ul>
+          <li><b>Radio waves:</b> a radar gun sends out a beam of radio waves, like a flashlight beam you can't see. Traffic radar uses the K band (24.150 GHz) and Ka band (33.4 to 36.0 GHz).</li>
+          <li><b>Distance from time:</b> the waves bounce off a car and come back. They travel at the speed of light, so the longer the echo takes, the farther away the car is.</li>
+          <li><b>Speed from the Doppler effect:</b> echoes from a car coming closer are squeezed to a higher frequency, and from a car moving away they are stretched lower. At Ka band, every 1 mph shifts the echo by about 100 Hz, and that shift gives the speed.</li>
+          <li><b>Very fast:</b> it measures over and over many times a second, so the reading updates in real time.</li>
+          <li><b>Why a detector can find it:</b> the beam travels much farther than the radar can measure, so the R7 picks it up well before the car is in range. That is what this map records.</li>
+        </ul>
       </div>
 
       <div class="about-cols">
@@ -1290,7 +1303,8 @@ body.show .leaflet-control-zoom { display: none; }
     $("sheet").innerHTML =
       '<div class="head"><div><h1>Radar Alert <span>Mapper</span></h1>' +
         '<p class="sub">A Raspberry Pi reads a Uniden R7 radar detector and maps every alert with GPS. Red spots mean: drivers, slow down here.</p>' +
-        '<p class="sub"><b>Benjamin Kaminski</b> · Mechanical Engineering · University of Detroit Mercy</p></div>' +
+        '<p class="sub"><b>Benjamin Kaminski</b> · Mechanical Engineering · University of Detroit Mercy</p>' +
+        '<p class="sub">kaminsbp@udmercy.edu · linkedin.com/in/kaminskib</p></div>' +
         '<div class="qr">' + qr + 'Live map</div></div>' +
       '<div class="nums">' +
         '<div><b>' + real.length + '</b><span>Real alerts</span></div><div><b style="color:#E0402F">' + ka + '</b><span>Ka band</span></div>' +
@@ -1304,7 +1318,7 @@ body.show .leaflet-control-zoom { display: none; }
         }).join("") + '</table><p class="safety">✓ = confirmed: seen on two or more drives.</p></div>' +
         '<div><h2>How it works</h2><ol><li><b>Detect:</b> the R7 picks up K and Ka band radar.</li><li><b>Read:</b> a Pi HQ Camera reads the R7 screen (band, exact frequency, strength, direction).</li>' +
         '<li><b>Locate:</b> a USB GPS adds place and time.</li><li><b>Filter:</b> Python drops false alerts (Q-Ride, store doors, repeat spots).</li><li><b>Share:</b> the Pi uploads new alerts to the live map by itself.</li></ol>' +
-        '<p class="safety"><b>Why:</b> knowing where radar is used is a reminder to watch your speed there. </p></div></div>' +
+        '<p class="safety"><b>Why:</b> knowing where radar is used is a reminder to watch your speed there.</p></div></div>' +
       '<div class="charts2"><div><h2>Alerts by time of day</h2>' + c1 + '</div><div><h2>Where the radar came from</h2>' + c2 + '</div></div>' +
       '<div class="foot2">Live map: ' + esc(link) + (updatedTxt ? " · Data as of " + esc(updatedTxt) : "") + ' · Map © OpenStreetMap contributors' + (crashes ? "" : "") + '</div>';
     setTimeout(function () {
